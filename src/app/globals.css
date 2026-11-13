@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+  }
+  a {
+    @apply text-accent;
+  }
+  a:hover {
+    @apply text-accent-dark;
+  }
+  :focus-visible {
+    outline: 3px solid #233c98;
+    outline-offset: 2px;
+  }
+  /* Keep the focus ring visible on dark backgrounds too. */
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 text-[15px] font-semibold no-underline;
+    @apply disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-dark hover:text-white;
+  }
+  .btn-secondary {
+    @apply border-[1.5px] border-accent bg-white text-accent hover:bg-accent-soft hover:text-accent-dark;
+  }
+  .btn-danger {
+    @apply border-[1.5px] border-[#8A1C1C] bg-white text-[#8A1C1C] hover:bg-[#FBE0E0] hover:text-[#8A1C1C];
+  }
+  .btn-quiet {
+    @apply border border-field bg-white text-ink hover:bg-surface hover:text-ink;
+  }
+  .input {
+    @apply min-h-[44px] w-full rounded-lg border border-field bg-white px-3 text-[15px] text-ink placeholder:text-muted;
+  }
+  textarea.input {
+    @apply py-2;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-semibold;
+  }
+  .hint {
+    @apply mt-1 block text-[12.5px] leading-snug text-muted;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-white;
+  }
+  .th {
+    @apply px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+  .td {
+    @apply px-4 py-2 align-middle text-sm;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
