@@ -7,10 +7,15 @@ export function NavLink({ href, children }: { href: string; children: React.Reac
   const pathname = usePathname();
   const search = useSearchParams();
   const [path, query] = href.split("?");
+  const want = new URLSearchParams(query ?? "");
 
-  // Admin tabs share a path, so compare the query string for those.
-  const active =
-    pathname === path && (!query || new URLSearchParams(query).get("tab") === (search.get("tab") ?? "pending"));
+  // Some links share a path and differ only by ?tab= (admin) or ?lab= (a technician's labs).
+  let active = pathname === path;
+  if (active) {
+    if (want.has("tab")) active = want.get("tab") === (search.get("tab") ?? "pending");
+    else if (want.has("lab")) active = want.get("lab") === search.get("lab");
+    else if (path === "/staff") active = !search.get("lab");
+  }
 
   return (
     <Link

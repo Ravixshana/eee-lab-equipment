@@ -6,10 +6,11 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { getEditableLabs, requireStaff } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
 import { first } from "@/lib/ids";
+import { labsTitle } from "@/lib/labs";
 import { attentionReason, listCategories, listLabs, listOverview, mediaProblem } from "@/lib/queries";
 import { STATUSES, STATUS_LABEL } from "@/lib/types";
 
-export const metadata: Metadata = { title: "My labs" };
+export const metadata: Metadata = { title: "Lab equipment" };
 
 type Params = Promise<Record<string, string | string[] | undefined>>;
 const SHOW_MAX = 200;
@@ -35,6 +36,8 @@ export default async function StaffHome({ searchParams }: { searchParams: Params
   ]);
 
   const canEdit = editable.length > 0;
+  // Maintenance records are for technical officers (and admins), not lecturers.
+  const canMaintain = canEdit && (profile.role === "technician" || profile.role === "admin");
   const editableIds = new Set(editable.map((l) => l.id));
   // People without edit rights (for example lecturers) see every lab, read only.
   const scopeLabs = canEdit ? editable : labs;
@@ -70,7 +73,7 @@ export default async function StaffHome({ searchParams }: { searchParams: Params
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="text-[28px] font-semibold leading-tight">{activeLab ? activeLab.name : "My labs"}</h1>
+          <h1 className="text-[28px] font-semibold leading-tight">{activeLab ? activeLab.name : profile.role === "technician" ? labsTitle(editable) : "My labs"}</h1>
           <p className="text-sm text-muted">
             {canEdit
               ? "You can add and edit equipment in these labs."
@@ -235,6 +238,11 @@ export default async function StaffHome({ searchParams }: { searchParams: Params
                               <Link href={`/staff/equipment/${e.id}/inspect`} className="flex min-h-[44px] items-center px-2 font-semibold">
                                 Inspect
                               </Link>
+                              {canMaintain && (
+                                <Link href={`/staff/maintenance/new?equipment=${e.id}`} className="flex min-h-[44px] items-center px-2 font-semibold">
+                                  Maintenance
+                                </Link>
+                              )}
                             </>
                           ) : (
                             <Link href={`/equipment/${e.id}`} className="flex min-h-[44px] items-center px-2 font-semibold">

@@ -33,6 +33,17 @@ export const RESULT_LABEL: Record<InspectionResult, string> = {
   fail: "Fail",
 };
 
+export type MaintenanceKind = "repair" | "part_added" | "replacement" | "calibration" | "cleaning" | "other";
+export const MAINTENANCE_KINDS: MaintenanceKind[] = ["repair", "part_added", "replacement", "calibration", "cleaning", "other"];
+export const MAINTENANCE_LABEL: Record<MaintenanceKind, string> = {
+  repair: "Repair",
+  part_added: "Part or item added",
+  replacement: "Replacement",
+  calibration: "Calibration",
+  cleaning: "Cleaning or service",
+  other: "Other work",
+};
+
 export type MediaKind = "photo" | "serial_photo" | "video";
 
 export interface Profile {
@@ -128,6 +139,21 @@ export interface Inspection {
   notes: string | null;
   evidence_path: string | null;
   created_at: string;
+}
+
+/** One piece of maintenance work on an item (technical officers only). */
+export interface MaintenanceRecord {
+  id: string;
+  equipment_id: string;
+  kind: MaintenanceKind;
+  performed_on: string;
+  description: string;
+  parts_added: string | null;
+  status_after: Status | null;
+  performed_by: string;
+  updated_by: string | null;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface ProblemReport {

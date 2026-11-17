@@ -214,7 +214,7 @@ export function EquipmentForm({ mode, labs, categories, initial }: Props) {
 
       <div className="flex flex-wrap justify-end gap-3 border-t border-line pt-4">
         <Link href="/staff" className="btn btn-quiet">
-          {mode === "create" ? "Cancel" : "Back to my labs"}
+          {mode === "create" ? "Cancel" : "Back to equipment list"}
         </Link>
         <SubmitButton>{mode === "create" ? "Save and add photos" : "Save changes"}</SubmitButton>
       </div>

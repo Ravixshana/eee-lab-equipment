@@ -24,7 +24,7 @@ export default async function NewEquipmentPage({ searchParams }: { searchParams:
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <div className="flex flex-col gap-1">
         <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
-          <Link href="/staff">My labs</Link> / Add equipment
+          <Link href="/staff">{ordered.length === 1 ? ordered[0].name : "Equipment"}</Link> / Add equipment
         </nav>
         <h1 className="text-[28px] font-semibold leading-tight">Add equipment</h1>
       </div>

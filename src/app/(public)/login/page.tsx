@@ -22,6 +22,10 @@ export default async function LoginPage({
 
   return (
     <div className="mx-auto flex max-w-md flex-col gap-5">
+      <Link href="/" className="flex min-h-[44px] w-fit items-center gap-1 text-[15px] font-semibold">
+        <span aria-hidden="true">←</span> Back to first page
+      </Link>
+      
       <div>
         <h1 className="text-2xl font-semibold">Staff sign in</h1>
         <p className="mt-1 text-[15px] leading-relaxed text-muted">

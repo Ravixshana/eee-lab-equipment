@@ -38,7 +38,7 @@ export default async function InspectPage({ params }: Props) {
     <div className="mx-auto flex max-w-xl flex-col gap-5">
       <div className="flex flex-col gap-2">
         <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
-          <Link href="/staff">My labs</Link> / {item.asset_id}
+          <Link href={`/staff?lab=${item.lab_id}`}>{item.lab_name}</Link> / {item.asset_id}
         </nav>
         <h1 className="text-[28px] font-semibold leading-tight">Record inspection</h1>
         <div className="card flex flex-col gap-1 px-4 py-3">

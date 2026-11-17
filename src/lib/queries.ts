@@ -5,6 +5,7 @@ import type {
   EquipmentOverview,
   HistoryRow,
   Lab,
+  MaintenanceRecord,
   MediaRow,
   PublicEquipment,
 } from "@/lib/types";
@@ -134,4 +135,21 @@ export function mediaProblem(e: EquipmentOverview): string | null {
   if (!e.has_serial_photo) return "Serial photo missing";
   if (e.media_count < 2) return "Add another photo";
   return null;
+}
+
+/** Newest maintenance records first. Only technicians and admins can read this table. */
+export async function listMaintenance(sb: SupabaseClient, limit = 300): Promise<MaintenanceRecord[]> {
+  const { data } = await sb
+    .from("maintenance_records")
+    .select("*")
+    .order("performed_on", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  return (data ?? []) as MaintenanceRecord[];
+}
+
+export async function getMaintenance(sb: SupabaseClient, id: string): Promise<MaintenanceRecord | null> {
+  if (!isUuid(id)) return null;
+  const { data } = await sb.from("maintenance_records").select("*").eq("id", id).maybeSingle();
+  return (data as MaintenanceRecord | null) ?? null;
 }
