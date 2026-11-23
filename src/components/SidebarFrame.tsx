@@ -27,7 +27,7 @@ export function SidebarFrame({
   useDrawer({ open, setOpen, pathname, opener, firstFocus: closer });
 
   return (
-    <aside className="on-dark no-print bg-nav text-white max-md:sticky max-md:top-0 max-md:z-30 md:flex md:w-[260px] md:flex-none md:flex-col md:gap-5 md:px-4 md:py-6">
+    <aside className="on-dark no-print bg-nav text-white max-md:sticky max-md:top-0 max-md:z-30 md:sticky md:top-0 md:flex md:h-screen md:w-[260px] md:flex-none md:flex-col md:gap-5 md:self-start md:overflow-y-auto md:px-4 md:py-6">
       <div className="grid grid-cols-[44px_1fr_44px] items-center gap-1 border-b-4 border-gold px-2 py-2 md:flex md:gap-3 md:border-0 md:p-0 md:px-2">
         <img src="/logo-emblem.png" alt="" width={40} height={40} className="h-10 w-10 flex-none justify-self-center" />
         <Link href="/" className="flex min-w-0 flex-col text-center text-white no-underline hover:text-white md:text-left">

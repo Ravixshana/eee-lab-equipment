@@ -22,7 +22,7 @@ export function NavLink({ href, children }: { href: string; children: React.Reac
       href={href}
       aria-current={active ? "page" : undefined}
       className={`flex min-h-[44px] items-center rounded-lg px-3 text-[14.5px] no-underline ${
-        active ? "bg-nav-active font-semibold text-white" : "text-nav-text hover:bg-nav-active hover:text-white"
+        active ? "bg-nav-active font-semibold text-white hover:text-white" : "text-nav-text hover:bg-nav-active hover:text-white"
       }`}
     >
       {children}
